@@ -2,12 +2,13 @@ import logging
 import pathlib
 
 import decouple
+from pydantic_settings import BaseSettings
 import pydantic
 
 ROOT_DIR: pathlib.Path = pathlib.Path(__file__).parent.parent.parent.parent.parent.resolve()
 
 
-class BackendBaseSettings(pydantic.BaseSettings):
+class BackendBaseSettings(BaseSettings):
     TITLE: str = "DAPSQL FARN-Stack Template Application"
     VERSION: str = "0.1.0"
     TIMEZONE: str = "UTC"
@@ -74,6 +75,7 @@ class BackendBaseSettings(pydantic.BaseSettings):
         case_sensitive: bool = True
         env_file: str = f"{str(ROOT_DIR)}/.env"
         validate_assignment: bool = True
+        extra='ignore'
 
     @property
     def set_backend_app_attributes(self) -> dict[str, str | bool | None]:
